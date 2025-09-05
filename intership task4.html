@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>To-Do Web App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #121212;
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      width: 400px;
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px #333;
+    }
+    h2 {
+      text-align: center;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px 0;
+      width: 100%;
+      border: none;
+      border-radius: 5px;
+    }
+    input {
+      background: #2a2a2a;
+      color: #fff;
+    }
+    button {
+      background: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+    li {
+      background: #2a2a2a;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    li.completed {
+      text-decoration: line-through;
+      color: #999;
+    }
+    .task-buttons button {
+      margin-left: 5px;
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 To-Do Web App</h2>
+    <input type="text" id="taskInput" placeholder="Enter task...">
+    <input type="datetime-local" id="taskDateTime">
+    <button onclick="addTask()">Add Task</button>
+    <ul id="taskList"></ul>
+  </div>
+
+  <script>
+    function addTask() {
+      let taskInput = document.getElementById("taskInput");
+      let dateTime = document.getElementById("taskDateTime").value;
+      let taskText = taskInput.value.trim();
+
+      if (taskText === "") {
+        alert("Please enter a task!");
+        return;
+      }
+
+      let li = document.createElement("li");
+      li.innerHTML = `
+        <span>${taskText} <small style="color: #bbb;">${dateTime}</small></span>
+        <div class="task-buttons">
+          <button onclick="completeTask(this)">✔</button>
+          <button onclick="editTask(this)">✏</button>
+          <button onclick="deleteTask(this)">🗑</button>
+        </div>
+      `;
+      document.getElementById("taskList").appendChild(li);
+      taskInput.value = "";
+      document.getElementById("taskDateTime").value = "";
+    }
+
+    function completeTask(btn) {
+      let li = btn.parentElement.parentElement;
+      li.classList.toggle("completed");
+    }
+
+    function editTask(btn) {
+      let li = btn.parentElement.parentElement;
+      let span = li.querySelector("span");
+      let taskDetails = span.innerText.split(" ");
+      let newTask = prompt("Edit your task:", taskDetails[0]);
+      if (newTask !== null) {
+        span.innerHTML = `${newTask} <small style="color: #bbb;">${taskDetails.slice(1).join(" ")}</small>`;
+      }
+    }
+
+    function deleteTask(btn) {
+      let li = btn.parentElement.parentElement;
+      li.remove();
+    }
+  </script>
+</body>
+</html>
